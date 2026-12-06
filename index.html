@@ -8,10 +8,13 @@
 <meta property="og:title" content="Khalil & Farah — You're Invited">
 <meta property="og:description" content="Saturday · 23 January 2027 · Mövenpick Hotel Cairo Media City">
 <meta name="theme-color" content="#7A1A1F">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/pinyon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/venue.jpg" as="image">
 <style>
+  @font-face{font-family:'Pinyon Script';src:url(assets/fonts/pinyon.woff2) format('woff2');font-weight:400;font-display:swap}
+  @font-face{font-family:'EB Garamond';src:url(assets/fonts/garamond.woff2) format('woff2');font-weight:400 500;font-style:normal;font-display:swap}
+  @font-face{font-family:'EB Garamond';src:url(assets/fonts/garamond-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
   :root{
     --ivory:#FBF7F1;
     --paper:#FFFDF9;
@@ -35,36 +38,16 @@
   .rule{width:120px;height:1px;background:var(--line);margin:34px auto;border:0}
 
   /* ---------- CURTAINS ---------- */
-  #stage{position:fixed;inset:0;z-index:50;pointer-events:none}
-  .cw{position:absolute;top:0;bottom:0;width:51vw;will-change:transform}
-  .cw.left{left:0}
-  .cw.right{right:0}
-  .curtain{position:absolute;inset:0;transition:transform 2.6s var(--ease), clip-path 2.6s var(--ease);will-change:transform}
-  .left .curtain{transform-origin:0 50%;clip-path:polygon(0 0,100% 0,100% 20%,100% 40%,100% 60%,100% 80%,100% 100%,0 100%)}
-  .right .curtain{transform-origin:100% 50%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 80%,0 60%,0 40%,0 20%)}
-  .sway{position:absolute;inset:-2% 0 0 0;transform-origin:50% 0;animation:idle 7s ease-in-out infinite}
-  .right .sway{animation-delay:-3.5s}
-  .sway svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 24px rgba(40,0,0,.45))}
-  @keyframes idle{0%,100%{transform:skewX(0)}50%{transform:skewX(.5deg)}}
-  .fold{transform-box:fill-box;transform-origin:50% 0}
-  .opening .fold{animation:ripple 2.6s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
-  @keyframes ripple{0%{transform:translateX(0) skewX(0)}30%{transform:translateX(-.6px) skewX(-1.2deg)}60%{transform:translateX(.4px) skewX(.8deg)}100%{transform:none}}
+  #stage{position:fixed;inset:0;z-index:50;pointer-events:none;width:100%;height:100%;display:block}
 
-  /* open: gather to the sides and swoop like tie-backs */
-  #stage.open .left .curtain{transform:scaleX(.44);clip-path:polygon(0 0,100% 0,99% 20%,94% 40%,82% 60%,60% 80%,32% 100%,0 100%)}
-  #stage.open .right .curtain{transform:scaleX(.44);clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,40% 80%,18% 60%,6% 40%,1% 20%)}
-  @media (max-width:760px){
-    #stage.open .left .curtain,#stage.open .right .curtain{transform:scaleX(.26)}
-  }
-  .pelmet{position:absolute;top:0;left:0;right:0;height:28px;background:linear-gradient(#3b080b,rgba(59,8,11,0));z-index:2;transition:opacity 1.6s var(--ease)}
-  #stage.open .pelmet{opacity:0}
-
-  .seal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;transition:opacity .8s var(--ease), transform 1.2s var(--ease)}
-  .seal button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 40px 28px;border-radius:999px;color:var(--ivory);text-align:center;-webkit-tap-highlight-color:transparent}
-  .seal .mono{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:var(--wine);font-family:var(--script);font-size:3.1rem;box-shadow:0 0 0 6px rgba(251,247,241,.18),0 18px 50px rgba(30,0,0,.55);transition:transform .5s var(--ease)}
+  .seal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;transition:opacity .9s var(--ease), transform 1.2s var(--ease)}
+  .seal button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:14px;padding:30px 40px;border-radius:24px;color:var(--ivory);text-align:center;-webkit-tap-highlight-color:transparent}
+  .seal .mono{position:relative;width:148px;height:148px;border-radius:50%;background:var(--ivory);box-shadow:0 0 0 6px rgba(251,247,241,.16),0 18px 50px rgba(30,0,0,.55);transition:transform .5s var(--ease)}
+  .seal .mono::after{content:"";position:absolute;inset:9px;border-radius:50%;border:1px solid rgba(122,26,31,.35)}
+  .seal .mono svg{position:absolute;inset:0;width:100%;height:100%}
   .seal button:hover .mono,.seal button:focus-visible .mono{transform:scale(1.05)}
-  .seal .hint{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;animation:breathe 2.4s ease-in-out infinite}
-  .seal .names{font-family:var(--script);font-size:2rem;line-height:1;white-space:nowrap}
+  .seal .hint{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;padding-left:.34em;animation:breathe 2.4s ease-in-out infinite}
+  .seal .names{font-family:var(--script);font-size:2.3rem;line-height:1.2;white-space:nowrap;text-shadow:0 2px 14px rgba(30,0,0,.5)}
   @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
   .seal.gone{opacity:0;transform:scale(.92);pointer-events:none}
 
@@ -111,7 +94,9 @@
   .candles{width:150px;margin:36px auto 0;color:var(--wine);display:block}
 
   /* ---------- DRESS CODE ---------- */
-  .dress h2.eyebrow{font-size:.95rem;letter-spacing:.3em;font-weight:500}
+  .dress-title{font-size:clamp(3.6rem,8vw,6rem);margin-bottom:30px}
+  .dancers{display:block;width:min(420px,82vw);height:auto;margin:0 auto 46px}
+  .dress .note{font-size:.95rem;letter-spacing:.3em;font-weight:500}
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
   .duo h3{font-size:clamp(2.4rem,4.4vw,3.4rem);font-weight:400}
   @media (max-width:600px){.duo{grid-template-columns:1fr}}
@@ -124,8 +109,9 @@
   .venue{background:var(--paper)}
   .venue h2{font-size:clamp(3.2rem,7vw,5rem);margin:8px 0 6px}
   .venue .addr{font-size:1.25rem}
-  .map{margin:34px auto 0;max-width:860px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 60px -30px rgba(90,29,29,.35)}
-  .map iframe{width:100%;height:100%;border:0;filter:sepia(.25) saturate(.85)}
+  .photo{position:relative;margin:38px auto 0;max-width:900px;padding:12px;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 30px 70px -34px rgba(90,29,29,.45)}
+  .photo::after{content:"";position:absolute;inset:22px;border:1px solid rgba(251,247,241,.55);pointer-events:none}
+  .photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
   .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
   .btn{display:inline-block;padding:14px 28px;border-radius:999px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;transition:background .35s var(--ease),color .35s var(--ease)}
   .btn.solid,.btn:hover{background:var(--wine);color:var(--ivory)}
@@ -147,14 +133,10 @@
 <body class="locked">
 
 <!-- Curtains -->
-<div id="stage" aria-hidden="true">
-  <div class="pelmet"></div>
-  <div class="cw left"><div class="curtain"><div class="sway"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div></div></div>
-  <div class="cw right"><div class="curtain"><div class="sway"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div></div></div>
-</div>
+<canvas id="stage" aria-hidden="true"></canvas>
 <div class="seal" id="seal">
   <button id="openBtn" aria-label="Open the invitation">
-    <span class="mono">K&amp;F</span>
+    <span class="mono"><svg viewBox="0 0 148 148" aria-hidden="true"><text id="monoText" x="74" y="90" text-anchor="middle" font-family="Pinyon Script, cursive" fill="#7A1A1F"><tspan font-size="58">K</tspan><tspan font-size="30" dx="1" dy="-6">&amp;</tspan><tspan font-size="58" dx="1" dy="6">F</tspan></text></svg></span>
     <span class="names">Khalil &amp; Farah</span>
     <span class="hint">Tap to open</span>
   </button>
@@ -208,7 +190,7 @@
       <p class="eyebrow">Kindly arrive on time</p>
       <h2 class="script">Wedding Program</h2>
       <div class="item"><div class="t">6:00 PM</div><h3>Guests Arrive</h3><i>Welcome drinks &amp; warm hellos</i></div>
-      <div class="item"><div class="t">7:00 PM</div><h3>The Celebration Begins</h3><i>Let the dancing begin!</i></div>
+      <div class="item"><div class="t">7:00 PM</div><h3>Bride Entrance</h3><i>The moment we’ve all been waiting for</i></div>
       <div class="item"><div class="t">9:00 PM</div><h3>Dinner Buffet</h3></div>
       <div class="item"><div class="t">10:00 PM</div><h3>Tabla Show</h3><i>A special live performance</i></div>
       <svg class="candles" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
@@ -222,7 +204,9 @@
 
   <section class="dress">
     <div class="wrap rv">
-      <h2 class="eyebrow">A little note on the dress code</h2>
+      <h2 class="script dress-title">Dress Code</h2>
+      <img class="dancers" src="assets/dancers.png" width="914" height="476" alt="Illustration of elegantly dressed couples dancing" loading="lazy">
+      <p class="eyebrow note">A little note on the dress code</p>
       <p style="margin-top:14px">As we dream of a beautiful and elegant evening, we’d love for everyone to be part of the atmosphere by dressing accordingly.</p>
       <hr class="rule">
       <div class="duo">
@@ -251,10 +235,9 @@
       <h2 class="script">The Venue</h2>
       <p class="addr">Mövenpick Hotel Cairo Media City</p>
       <p>6th of October City, Cairo, Egypt</p>
-      <div class="map">
-        <iframe title="Map to Mövenpick Hotel Cairo Media City" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-          src="https://www.google.com/maps?q=M%C3%B6venpick%20Hotel%20Cairo%20Media%20City&output=embed"></iframe>
-      </div>
+      <figure class="photo">
+        <img src="assets/venue.jpg" width="2000" height="1333" alt="Mövenpick Hotel Cairo Media City at dusk, its pools lit beneath the evening sky" loading="lazy">
+      </figure>
       <div class="btns">
         <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=M%C3%B6venpick%20Hotel%20Cairo%20Media%20City">Get Directions</a>
         <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Khalil%20%26%20Farah%27s%20Wedding&dates=20270123T160000Z/20270123T220000Z&location=M%C3%B6venpick%20Hotel%20Cairo%20Media%20City&details=We%20can%27t%20wait%20to%20celebrate%20with%20you!">Add to Calendar</a>
@@ -276,76 +259,172 @@
   const NS='http://www.w3.org/2000/svg';
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- build velvet curtains ---- */
-  function rnd(a,b){return a+Math.random()*(b-a)}
-  function buildCurtain(svg,id){
-    const defs=document.createElementNS(NS,'defs');
-    defs.innerHTML=
-      `<linearGradient id="fg${id}" x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stop-color="#3E070A"/><stop offset=".28" stop-color="#7A1A1F"/>
-        <stop offset=".5" stop-color="#9C2A27"/><stop offset=".72" stop-color="#761619"/>
-        <stop offset="1" stop-color="#3A0609"/></linearGradient>
-       <linearGradient id="vg${id}" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="#1c0204" stop-opacity=".55"/><stop offset=".18" stop-color="#1c0204" stop-opacity="0"/>
-        <stop offset=".8" stop-color="#1c0204" stop-opacity="0"/><stop offset="1" stop-color="#1c0204" stop-opacity=".5"/></linearGradient>`;
-    svg.appendChild(defs);
-    let x=0,i=0;
-    while(x<100){
-      const w=Math.min(rnd(8,13),100-x+.5);
-      const g=document.createElementNS(NS,'g');
-      g.setAttribute('class','fold');g.style.setProperty('--i',i);
-      const r=document.createElementNS(NS,'rect');
-      r.setAttribute('x',x-.3);r.setAttribute('y',-2);r.setAttribute('width',w+.6);r.setAttribute('height',104);
-      r.setAttribute('fill',`url(#fg${id})`);g.appendChild(r);
-      // pinstripes: thin blush lines like the reference fabric
-      const n=Math.random()<.6?2:1;
-      for(let k=0;k<n;k++){
-        const lx=x+w*rnd(.3,.75), y0=Math.random()<.35?rnd(10,55):-2, dx=rnd(-3,3);
-        const p=document.createElementNS(NS,'path');
-        p.setAttribute('d',`M${lx} ${y0} C${lx+dx} ${y0+30},${lx-dx} ${y0+60},${lx+dx*.4} 102`);
-        p.setAttribute('fill','none');p.setAttribute('stroke','#F0C3AE');
-        p.setAttribute('stroke-opacity',rnd(.55,.95).toFixed(2));
-        p.setAttribute('stroke-width',rnd(1,2).toFixed(2));p.setAttribute('vector-effect','non-scaling-stroke');
-        g.appendChild(p);
-      }
-      svg.appendChild(g);x+=w;i++;
-    }
-    const v=document.createElementNS(NS,'rect');
-    v.setAttribute('x',0);v.setAttribute('y',0);v.setAttribute('width',100);v.setAttribute('height',100);
-    v.setAttribute('fill',`url(#vg${id})`);svg.appendChild(v);
+  /* ================= VELVET CURTAINS (canvas) =================
+     Each side is a set of vertical folds. Closed, the folds hang straight.
+     Opening, every fold edge glides to a tied-back shape: folds converge
+     at a tie point and fan out below it, with the inner edge leading,
+     the hem lagging, a damped swing, then a slow idle breathing. */
+  const cv=document.getElementById('stage'), ctx=cv.getContext('2d');
+  const seal=document.getElementById('seal');
+  let W=0,H=0,DPR=1;
+  const N=16, SL=26;               // folds per side, slices per fold
+  function mkSide(seed){
+    let s=seed; const r=()=>((s=Math.sin(s*9301+49297)*233280)-Math.floor(s));
+    const b=[0];for(let i=1;i<N;i++)b.push((i+(r()-.5)*.55)/N);b.push(1);
+    const stripes=[];
+    for(let k=0;k<N;k++){const n=r()<.55?2:1;for(let j=0;j<n;j++)stripes.push({k,f:.28+r()*.5,y0:r()<.35?.08+r()*.45:-.02,ph:r()*6.28,a:.45+r()*.45,w:.9+r()*1.1})}
+    return {b,stripes};
   }
-  document.querySelectorAll('#stage svg').forEach((s,i)=>buildCurtain(s,i));
+  const sides=[mkSide(3.1),mkSide(7.7)];
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
+    draw(performance.now());
+  }
+  const clamp=v=>v<0?0:v>1?1:v;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  const mix=(a,b,t)=>a+(b-a)*t;
+  // open-state inner edge (distance from the outer wall), as a fraction of W
+  function shape(){const m=W<760;return m?{top:.19,tie:.075,bot:.115,yt:.64}:{top:.27,tie:.1,bot:.16,yt:.62}}
+  function openEdge(yn,S){
+    if(yn<S.yt){const s=yn/S.yt;return S.tie+(S.top-S.tie)*Math.cos(s*Math.PI/2)}
+    const s=(yn-S.yt)/(1-S.yt);return S.tie+(S.bot-S.tie)*Math.pow(s,1.35);
+  }
+  let p=0, t0=0, opened=false, scrollE=0;
+  // x of fold boundary u (0 outer → 1 inner) at height y, measured from the outer wall
+  function bx(u,yn,S,T){
+    const P=W/2+14;
+    const q=clamp((p-(1-u)*.2-yn*.1)/.7), e=ease(q);
+    const closed=u*P;
+    const open=u*openEdge(yn,S)*W;
+    let x=mix(closed,open,e);
+    const since=opened?(T-t0)/1000:0;
+    const swing=opened?.014*W*Math.sin(since*Math.PI*1.1)*Math.exp(-since*.9)*yn*yn*u:0;
+    const idle=.004*W*Math.sin(T/1000*1.05+u*1.6+yn*1.2)*yn*yn*(.4+u)*(.15+.85*e);
+    return x+swing+idle-scrollE*.36*W;
+  }
+  function foldColors(r){ // r: width ratio vs. relaxed fold → deeper folds when gathered
+    const d=clamp(1-r);
+    const L=(a,b)=>Math.round(mix(a,b,d));
+    return [`rgb(${L(58,34)},${L(6,3)},${L(9,5)})`,`rgb(${L(122,98)},${L(26,18)},${L(31,22)})`,
+            `rgb(${L(170,150)},${L(52,38)},${L(46,36)})`,`rgb(${L(116,90)},${L(22,15)},${L(26,19)})`];
+  }
+  function drawSide(si,T){
+    const S=shape(), side=sides[si], flip=si===1;
+    const X=x=>flip?W-x:x;
+    const relaxed=(W/2)/N;
+    const ys=[];for(let j=0;j<=SL;j++)ys.push(j/SL);
+    // precompute boundaries
+    const B=side.b.map(u=>ys.map(yn=>bx(u,yn*1.02-.01,S,T)));
+    // soft shadow cast by the inner edge
+    ctx.save();
+    ctx.shadowColor='rgba(25,0,0,.55)';ctx.shadowBlur=36;ctx.shadowOffsetX=flip?-8:8;
+    ctx.beginPath();ctx.moveTo(X(-60),-5);
+    ys.forEach((yn,j)=>ctx.lineTo(X(B[N][j]),yn*(H+10)-5));
+    ctx.lineTo(X(-60),H+5);ctx.closePath();ctx.fillStyle='#3a0609';ctx.fill();ctx.restore();
+    // folds, slice by slice so shading follows the curve
+    for(let k=0;k<N;k++){
+      for(let j=0;j<SL;j++){
+        const y1=ys[j]*(H+10)-5, y2=ys[j+1]*(H+10)-5;
+        const a1=B[k][j],b1=B[k+1][j],a2=B[k][j+1],b2=B[k+1][j+1];
+        const ml=(a1+a2)/2, mr=(b1+b2)/2, r=Math.abs(mr-ml)/relaxed;
+        const c=foldColors(r);
+        const ym=(y1+y2)/2, kx=(X((a2+b2)/2)-X((a1+b1)/2))/(y2-y1);
+        const g=ctx.createLinearGradient(X(ml),ym,X(mr),ym);
+        g.addColorStop(0,c[0]);g.addColorStop(.3,c[1]);g.addColorStop(.52,c[2]);g.addColorStop(.76,c[3]);g.addColorStop(1,c[0]);
+        ctx.beginPath();
+        ctx.moveTo(X(a1-.6),y1-.6);ctx.lineTo(X(b1+.6),y1-.6);ctx.lineTo(X(b2+.6),y2+.6);ctx.lineTo(X(a2-.6),y2+.6);ctx.closePath();
+        ctx.save();ctx.transform(1,0,kx,1,-kx*ym,0);ctx.fillStyle=g;ctx.fill();ctx.restore();
+      }
+    }
+    // blush pinstripes following each fold
+    ctx.lineCap='round';
+    side.stripes.forEach(st=>{
+      ctx.beginPath();let first=true;
+      for(let j=0;j<=SL;j++){
+        const yn=ys[j]; if(yn<st.y0) continue;
+        const a=B[st.k][j],b=B[st.k+1][j], w=b-a;
+        const x=a+w*st.f+Math.sin(yn*7+st.ph)*w*.12;
+        const y=yn*(H+10)-5;
+        first?ctx.moveTo(X(x),y):ctx.lineTo(X(x),y);first=false;
+      }
+      const jm=Math.round(SL*.4), fw=Math.abs(B[st.k+1][jm]-B[st.k][jm]), fr=clamp(fw/14);
+      ctx.strokeStyle=`rgba(240,195,174,${(st.a*(.25+.75*fr)).toFixed(3)})`;ctx.lineWidth=st.w*(.55+.45*fr);ctx.stroke();
+    });
+    // tie-back band + tassel
+    const ta=clamp((p-.72)/.28);
+    if(ta>0){
+      const yt=S.yt*(H+10)-5, xin=bx(1,S.yt,S,T);
+      ctx.save();ctx.globalAlpha=ta;
+      const g=ctx.createLinearGradient(0,yt-8,0,yt+10);g.addColorStop(0,'#F6D6C6');g.addColorStop(1,'#C98B78');
+      ctx.fillStyle=g;ctx.beginPath();
+      ctx.moveTo(X(-4),yt-7);ctx.quadraticCurveTo(X(xin*.55),yt+4,X(xin+6),yt-4);
+      ctx.lineTo(X(xin+6),yt+6);ctx.quadraticCurveTo(X(xin*.55),yt+14,X(-4),yt+5);ctx.closePath();ctx.fill();
+      ctx.fillStyle='#E8B9A6';ctx.beginPath();ctx.arc(X(xin+4),yt+1,8,0,7);ctx.fill();
+      ctx.strokeStyle='#B97764';ctx.lineWidth=1;ctx.stroke();
+      ctx.strokeStyle='#E8B9A6';ctx.lineWidth=1.2;
+      const sw=Math.sin(T/700)*2;
+      for(let i=-3;i<=3;i++){ctx.beginPath();ctx.moveTo(X(xin+4+i*1.2),yt+8);ctx.lineTo(X(xin+4+i*2+sw),yt+40);ctx.stroke()}
+      ctx.restore();
+    }
+  }
+  function drawValance(T){
+    const vh=Math.max(46,Math.min(90,H*(W<760?.065:.09)))*(1-scrollE*1.3);
+    if(vh<=1) return;
+    const n=Math.max(3,Math.round(W/320)), sw=W/n, band=vh*.42;
+    const g=ctx.createLinearGradient(0,0,0,vh);g.addColorStop(0,'#3A0609');g.addColorStop(.5,'#7A1A1F');g.addColorStop(1,'#5E1217');
+    ctx.save();ctx.shadowColor='rgba(25,0,0,.45)';ctx.shadowBlur=18;ctx.shadowOffsetY=6;
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(0,-2);ctx.lineTo(W,-2);ctx.lineTo(W,band);
+    for(let i=n-1;i>=0;i--){const x0=(i+1)*sw,x1=i*sw;ctx.bezierCurveTo(x0-sw*.12,vh*1.02,x1+sw*.12,vh*1.02,x1,band)}
+    ctx.closePath();ctx.fill();ctx.restore();
+    ctx.lineWidth=1.2;
+    for(let i=0;i<n;i++){
+      const x0=i*sw,x1=(i+1)*sw;
+      for(let k=1;k<=2;k++){ctx.beginPath();const d=vh*(1-.2*k);
+        ctx.moveTo(x0+sw*.06*k,band*.9);ctx.bezierCurveTo(x0+sw*.2,d,x1-sw*.2,d,x1-sw*.06*k,band*.9);
+        ctx.strokeStyle='rgba(30,0,0,.35)';ctx.stroke()}
+      ctx.beginPath();ctx.moveTo(x0,band);ctx.bezierCurveTo(x0+sw*.12,vh*1.02,x1-sw*.12,vh*1.02,x1,band);
+      ctx.strokeStyle='rgba(240,195,174,.85)';ctx.lineWidth=1.6;ctx.stroke();ctx.lineWidth=1.2;
+    }
+    ctx.fillStyle='rgba(240,195,174,.9)';ctx.fillRect(0,band*.18,W,1.2);
+  }
+  function draw(T){
+    ctx.clearRect(0,0,W,H);
+    if(scrollE<1){drawSide(0,T);drawSide(1,T);
+      // darken top & bottom of the fabric only
+      ctx.save();ctx.globalCompositeOperation='source-atop';
+      const v=ctx.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(20,0,0,.5)');v.addColorStop(.2,'rgba(20,0,0,0)');v.addColorStop(.85,'rgba(20,0,0,0)');v.addColorStop(1,'rgba(20,0,0,.45)');
+      ctx.fillStyle=v;ctx.fillRect(0,0,W,H);ctx.restore();
+      drawValance(T);
+    }
+  }
+  const DUR=reduce?1:3200;
+  function loop(T){
+    if(opened) p=clamp((T-t0)/DUR);
+    const target=clamp(scrollY/(H*.85)); scrollE=target*target*(3-2*target);
+    cv.style.visibility=scrollE>=1?'hidden':'visible';
+    if(scrollE<1) draw(T);
+    requestAnimationFrame(loop);
+  }
+  addEventListener('resize',resize);
+  resize();requestAnimationFrame(loop);
 
-  /* ---- open sequence ---- */
-  const stage=document.getElementById('stage'), seal=document.getElementById('seal');
-  let opened=false;
   function openCurtains(){
-    if(opened) return; opened=true;
+    if(opened) return; opened=true; t0=performance.now();
     seal.classList.add('gone');
-    stage.classList.add('opening');
-    requestAnimationFrame(()=>stage.classList.add('open'));
     document.body.classList.add('revealed');
-    setTimeout(()=>{document.body.classList.remove('locked');stage.classList.remove('opening');onScroll();},reduce?50:2400);
+    setTimeout(()=>document.body.classList.remove('locked'),reduce?50:2600);
   }
   document.getElementById('openBtn').addEventListener('click',openCurtains);
   addEventListener('keydown',e=>{if(!opened&&(e.key==='Enter'||e.key===' '))openCurtains()});
 
-  /* ---- curtains drift off-stage as you scroll ---- */
-  const L=document.querySelector('.cw.left'),R=document.querySelector('.cw.right');
-  let ticking=false;
-  function onScroll(){
-    if(!opened||ticking) return; ticking=true;
-    requestAnimationFrame(()=>{
-      const s=Math.min(1,Math.max(0,scrollY/(innerHeight*.85)));
-      const e=s*s*(3-2*s);
-      L.style.transform=`translateX(${-e*30}vw)`;
-      R.style.transform=`translateX(${e*30}vw)`;
-      stage.style.opacity=1-e*.15;
-      stage.style.visibility=s>=1?'hidden':'visible';
-      ticking=false;
-    });
+  /* centre the monogram precisely once the script font is ready */
+  function centreMono(){
+    const t=document.getElementById('monoText'); if(!t) return;
+    t.removeAttribute('transform');
+    const b=t.getBBox(); t.setAttribute('transform',`translate(${(74-(b.x+b.width/2)).toFixed(1)} ${(74-(b.y+b.height/2)).toFixed(1)})`);
   }
-  addEventListener('scroll',onScroll,{passive:true});
+  centreMono(); if(document.fonts) document.fonts.ready.then(centreMono);
 
   /* ---- countdown (6:00 PM Cairo time) ---- */
   const target=new Date('2027-01-23T18:00:00+02:00').getTime();
