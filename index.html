@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Khalil &amp; Farah — Wedding Invitation</title>
+<meta name="description" content="Khalil & Farah invite you to celebrate their wedding — Saturday, 23 January 2027 at Mövenpick Hotel Cairo Media City.">
+<meta property="og:title" content="Khalil & Farah — You're Invited">
+<meta property="og:description" content="Saturday · 23 January 2027 · Mövenpick Hotel Cairo Media City">
+<meta name="theme-color" content="#7A1A1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FBF7F1;
+    --paper:#FFFDF9;
+    --wine:#7A1A1F;      /* curtain red — the one accent */
+    --wine-deep:#5E1217; /* dark sections */
+    --ink:#5A1D1D;       /* text */
+    --blush:#F0C3AE;     /* pinstripes, highlights on dark */
+    --line:rgba(122,26,31,.22);
+    --script:'Pinyon Script', cursive;
+    --serif:'EB Garamond', Georgia, serif;
+    --ease:cubic-bezier(.65,0,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ivory);color:var(--ink);font-family:var(--serif);font-size:clamp(17px,1.15vw,20px);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body.locked{overflow:hidden;height:100svh}
+  .script{font-family:var(--script);font-weight:400;line-height:1.05;color:var(--ink)}
+  .eyebrow{font-size:.78rem;letter-spacing:.32em;text-transform:uppercase;color:var(--ink)}
+  section{position:relative;padding:clamp(80px,12vh,140px) 24px;text-align:center}
+  .wrap{max-width:720px;margin:0 auto}
+  .rule{width:120px;height:1px;background:var(--line);margin:34px auto;border:0}
+
+  /* ---------- CURTAINS ---------- */
+  #stage{position:fixed;inset:0;z-index:50;pointer-events:none}
+  .cw{position:absolute;top:0;bottom:0;width:51vw;will-change:transform}
+  .cw.left{left:0}
+  .cw.right{right:0}
+  .curtain{position:absolute;inset:0;transition:transform 2.6s var(--ease), clip-path 2.6s var(--ease);will-change:transform}
+  .left .curtain{transform-origin:0 50%;clip-path:polygon(0 0,100% 0,100% 20%,100% 40%,100% 60%,100% 80%,100% 100%,0 100%)}
+  .right .curtain{transform-origin:100% 50%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 80%,0 60%,0 40%,0 20%)}
+  .sway{position:absolute;inset:-2% 0 0 0;transform-origin:50% 0;animation:idle 7s ease-in-out infinite}
+  .right .sway{animation-delay:-3.5s}
+  .sway svg{width:100%;height:100%;display:block;filter:drop-shadow(0 0 24px rgba(40,0,0,.45))}
+  @keyframes idle{0%,100%{transform:skewX(0)}50%{transform:skewX(.5deg)}}
+  .fold{transform-box:fill-box;transform-origin:50% 0}
+  .opening .fold{animation:ripple 2.6s var(--ease) both;animation-delay:calc(var(--i) * 70ms)}
+  @keyframes ripple{0%{transform:translateX(0) skewX(0)}30%{transform:translateX(-.6px) skewX(-1.2deg)}60%{transform:translateX(.4px) skewX(.8deg)}100%{transform:none}}
+
+  /* open: gather to the sides and swoop like tie-backs */
+  #stage.open .left .curtain{transform:scaleX(.44);clip-path:polygon(0 0,100% 0,99% 20%,94% 40%,82% 60%,60% 80%,32% 100%,0 100%)}
+  #stage.open .right .curtain{transform:scaleX(.44);clip-path:polygon(0 0,100% 0,100% 100%,68% 100%,40% 80%,18% 60%,6% 40%,1% 20%)}
+  @media (max-width:760px){
+    #stage.open .left .curtain,#stage.open .right .curtain{transform:scaleX(.26)}
+  }
+  .pelmet{position:absolute;top:0;left:0;right:0;height:28px;background:linear-gradient(#3b080b,rgba(59,8,11,0));z-index:2;transition:opacity 1.6s var(--ease)}
+  #stage.open .pelmet{opacity:0}
+
+  .seal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;transition:opacity .8s var(--ease), transform 1.2s var(--ease)}
+  .seal button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 40px 28px;border-radius:999px;color:var(--ivory);text-align:center;-webkit-tap-highlight-color:transparent}
+  .seal .mono{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:var(--ivory);color:var(--wine);font-family:var(--script);font-size:3.1rem;box-shadow:0 0 0 6px rgba(251,247,241,.18),0 18px 50px rgba(30,0,0,.55);transition:transform .5s var(--ease)}
+  .seal button:hover .mono,.seal button:focus-visible .mono{transform:scale(1.05)}
+  .seal .hint{font-size:.78rem;letter-spacing:.34em;text-transform:uppercase;animation:breathe 2.4s ease-in-out infinite}
+  .seal .names{font-family:var(--script);font-size:2rem;line-height:1;white-space:nowrap}
+  @keyframes breathe{0%,100%{opacity:.55}50%{opacity:1}}
+  .seal.gone{opacity:0;transform:scale(.92);pointer-events:none}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:90px 24px 60px;
+    background:radial-gradient(ellipse 60% 70% at 50% 42%,#fff 0%,var(--paper) 45%,var(--ivory) 100%)}
+  .hero .inner{max-width:min(620px,46vw);opacity:0;transform:translateY(24px);transition:opacity 1.6s var(--ease) 1.2s,transform 1.6s var(--ease) 1.2s}
+  body.revealed .hero .inner{opacity:1;transform:none}
+  @media (max-width:760px){.hero .inner{max-width:68vw}}
+  .hero h1{font-size:clamp(4rem,10vw,8.5rem);margin:14px 0 6px}
+  .hero h1 .amp{display:block;font-size:.6em;margin:.08em 0 .02em}
+  .hero p{font-size:clamp(.95rem,1.05vw,1.08rem);margin-top:18px}
+  .scroll-cue{margin-top:34px;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;display:inline-flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);text-decoration:none}
+  .scroll-cue svg{animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* ---------- SAVE THE DATE ---------- */
+  .date h2{font-size:clamp(3.6rem,8vw,6rem);margin:10px 0 40px}
+  .circles{display:flex;justify-content:center;gap:clamp(12px,2.4vw,28px);flex-wrap:wrap}
+  .circle{width:clamp(104px,14vw,170px);aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .circle b{font-weight:500;font-size:clamp(1.6rem,2.8vw,2.4rem);line-height:1}
+  .circle small{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;margin-top:8px}
+  .date .meta{margin-top:34px;letter-spacing:.14em}
+
+  /* ---------- COUNTDOWN ---------- */
+  .countdown{background:var(--wine-deep);color:var(--ivory)}
+  .countdown .script{color:var(--ivory);font-size:clamp(3.4rem,7vw,5.6rem);margin:6px 0 34px}
+  .orn{width:46px;height:auto;color:var(--blush);opacity:.9}
+  .clock{display:flex;justify-content:center;gap:clamp(22px,6vw,80px);flex-wrap:wrap}
+  .clock div{min-width:70px}
+  .clock b{display:block;font-weight:400;font-size:clamp(2.8rem,6vw,4.6rem);line-height:1;font-variant-numeric:tabular-nums}
+  .clock small{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+  .countdown em{display:block;margin:34px 0 26px;font-size:1.25rem}
+
+  /* ---------- PROGRAM ---------- */
+  .program{background:var(--ivory)}
+  .frame{position:relative;max-width:640px;margin:0 auto;padding:150px 48px 120px}
+  .frame svg.ribbon{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:var(--wine)}
+  .frame h2{font-size:clamp(3rem,6vw,4.4rem);margin:8px 0 10px}
+  .item{margin-top:26px}
+  .item .t{font-size:.95rem;letter-spacing:.18em}
+  .item h3{font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2}
+  .item i{font-size:1rem}
+  .candles{width:150px;margin:36px auto 0;color:var(--wine);display:block}
+
+  /* ---------- DRESS CODE ---------- */
+  .dress h2.eyebrow{font-size:.95rem;letter-spacing:.3em;font-weight:500}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:8px}
+  .duo h3{font-size:clamp(2.4rem,4.4vw,3.4rem);font-weight:400}
+  @media (max-width:600px){.duo{grid-template-columns:1fr}}
+  .notice h3{font-weight:500;font-size:1.7rem;letter-spacing:.06em}
+  .swatches{display:flex;justify-content:center;gap:14px;margin:16px 0 8px}
+  .sw{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 1px var(--line);position:relative}
+  .sw::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1.5px;background:var(--wine);transform:rotate(45deg)}
+
+  /* ---------- VENUE ---------- */
+  .venue{background:var(--paper)}
+  .venue h2{font-size:clamp(3.2rem,7vw,5rem);margin:8px 0 6px}
+  .venue .addr{font-size:1.25rem}
+  .map{margin:34px auto 0;max-width:860px;aspect-ratio:16/9;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 60px -30px rgba(90,29,29,.35)}
+  .map iframe{width:100%;height:100%;border:0;filter:sepia(.25) saturate(.85)}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-block;padding:14px 28px;border-radius:999px;border:1px solid var(--wine);color:var(--wine);text-decoration:none;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;transition:background .35s var(--ease),color .35s var(--ease)}
+  .btn.solid,.btn:hover{background:var(--wine);color:var(--ivory)}
+  .btn.solid:hover{background:var(--wine-deep)}
+
+  footer{background:var(--wine-deep);color:var(--ivory);text-align:center;padding:90px 24px}
+  footer .script{color:var(--ivory);font-size:clamp(3rem,6vw,4.4rem)}
+  footer p{opacity:.85;margin-top:10px;letter-spacing:.1em}
+
+  /* reveal on scroll */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
+  }
+</style>
+</head>
+<body class="locked">
+
+<!-- Curtains -->
+<div id="stage" aria-hidden="true">
+  <div class="pelmet"></div>
+  <div class="cw left"><div class="curtain"><div class="sway"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div></div></div>
+  <div class="cw right"><div class="curtain"><div class="sway"><svg viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div></div></div>
+</div>
+<div class="seal" id="seal">
+  <button id="openBtn" aria-label="Open the invitation">
+    <span class="mono">K&amp;F</span>
+    <span class="names">Khalil &amp; Farah</span>
+    <span class="hint">Tap to open</span>
+  </button>
+</div>
+
+<main>
+  <section class="hero" id="top">
+    <div class="inner">
+      <p class="eyebrow">With hearts full of joy and love,</p>
+      <h1 class="script">Khalil<span class="amp">&amp;</span>Farah</h1>
+      <p>would love for you to join us as we celebrate the beginning of our forever.</p>
+      <p>We are so excited to share this beautiful and special day with the people who mean the most to us. Your presence would make our celebration even more meaningful, and it would mean the world to have you by our side as we begin this new chapter together.</p>
+      <p>We sincerely hope you can join us and be part of a memory we will cherish.</p>
+      <a class="scroll-cue" href="#date">Scroll
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 4v16M5 13l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="date" id="date">
+    <div class="wrap rv">
+      <p class="eyebrow">The day we say I do</p>
+      <h2 class="script">Save the Date</h2>
+      <div class="circles">
+        <div class="circle"><b>23</b><small>Day</small></div>
+        <div class="circle"><b>January</b><small>Month</small></div>
+        <div class="circle"><b>2027</b><small>Year</small></div>
+      </div>
+      <p class="meta">Saturday · 6:00 PM · Mövenpick Hotel Cairo Media City</p>
+    </div>
+  </section>
+
+  <section class="countdown">
+    <div class="wrap rv">
+      <svg class="orn" viewBox="0 0 60 24" fill="currentColor"><path d="M30 4c-6 0-9 5-14 5-4 0-6-2-8-4 1 5 4 9 10 9 5 0 7-4 12-4s7 4 12 4c6 0 9-4 10-9-2 2-4 4-8 4-5 0-8-5-14-5z"/><circle cx="30" cy="18" r="2.4"/></svg>
+      <h2 class="script">Countdown</h2>
+      <div class="clock" id="clock">
+        <div><b id="cd-d">--</b><small>Days</small></div>
+        <div><b id="cd-h">--</b><small>Hours</small></div>
+        <div><b id="cd-m">--</b><small>Minutes</small></div>
+        <div><b id="cd-s">--</b><small>Seconds</small></div>
+      </div>
+      <em id="cd-note">until our special day</em>
+      <svg class="orn" viewBox="0 0 60 24" fill="currentColor" style="transform:scaleY(-1)"><path d="M30 4c-6 0-9 5-14 5-4 0-6-2-8-4 1 5 4 9 10 9 5 0 7-4 12-4s7 4 12 4c6 0 9-4 10-9-2 2-4 4-8 4-5 0-8-5-14-5z"/><circle cx="30" cy="18" r="2.4"/></svg>
+    </div>
+  </section>
+
+  <section class="program">
+    <div class="frame rv" id="frame">
+      <svg class="ribbon" id="ribbon" aria-hidden="true"></svg>
+      <p class="eyebrow">Kindly arrive on time</p>
+      <h2 class="script">Wedding Program</h2>
+      <div class="item"><div class="t">6:00 PM</div><h3>Guests Arrive</h3><i>Welcome drinks &amp; warm hellos</i></div>
+      <div class="item"><div class="t">7:00 PM</div><h3>The Celebration Begins</h3><i>Let the dancing begin!</i></div>
+      <div class="item"><div class="t">9:00 PM</div><h3>Dinner Buffet</h3></div>
+      <div class="item"><div class="t">10:00 PM</div><h3>Tabla Show</h3><i>A special live performance</i></div>
+      <svg class="candles" viewBox="0 0 150 90" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+        <path d="M45 30c-3-5 0-9 0-12 3 4 4 8 0 12zM75 18c-3-5 0-9 0-12 3 4 4 8 0 12zM105 30c-3-5 0-9 0-12 3 4 4 8 0 12z"/>
+        <path d="M42 33h6v38h-6zM72 21h6v50h-6zM102 33h6v38h-6z"/>
+        <path d="M36 71h18M66 71h18M96 71h18M38 71c0 4 4 6 7 6s7-2 7-6M68 71c0 4 4 6 7 6s7-2 7-6M98 71c0 4 4 6 7 6s7-2 7-6"/>
+        <path d="M10 84h130"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="dress">
+    <div class="wrap rv">
+      <h2 class="eyebrow">A little note on the dress code</h2>
+      <p style="margin-top:14px">As we dream of a beautiful and elegant evening, we’d love for everyone to be part of the atmosphere by dressing accordingly.</p>
+      <hr class="rule">
+      <div class="duo">
+        <div><h3 class="script">For the Gentlemen</h3><p>Classic black suits with either a white or black shirt.</p></div>
+        <div><h3 class="script">For the Ladies</h3><p>Elegant soirée dresses.</p></div>
+      </div>
+      <hr class="rule">
+      <p>To keep the evening’s look timeless and harmonious, we kindly ask that you avoid casual attire and colors other than those specified.</p>
+      <hr class="rule">
+      <div class="notice">
+        <h3>Dress Code Notice</h3>
+        <div class="swatches" aria-hidden="true">
+          <span class="sw" style="background:#fff"></span>
+          <span class="sw" style="background:#F3EBDD"></span>
+          <span class="sw" style="background:#6E1A2A"></span>
+        </div>
+        <p>Kindly avoid wearing White, Off-White, and Burgundy.</p>
+        <p style="margin-top:12px"><i>Thank you for understanding, and we look forward to celebrating with you!</i></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="venue" id="venue">
+    <div class="wrap rv" style="max-width:900px">
+      <p class="eyebrow">Where we celebrate</p>
+      <h2 class="script">The Venue</h2>
+      <p class="addr">Mövenpick Hotel Cairo Media City</p>
+      <p>6th of October City, Cairo, Egypt</p>
+      <div class="map">
+        <iframe title="Map to Mövenpick Hotel Cairo Media City" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=M%C3%B6venpick%20Hotel%20Cairo%20Media%20City&output=embed"></iframe>
+      </div>
+      <div class="btns">
+        <a class="btn solid" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=M%C3%B6venpick%20Hotel%20Cairo%20Media%20City">Get Directions</a>
+        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Khalil%20%26%20Farah%27s%20Wedding&dates=20270123T160000Z/20270123T220000Z&location=M%C3%B6venpick%20Hotel%20Cairo%20Media%20City&details=We%20can%27t%20wait%20to%20celebrate%20with%20you!">Add to Calendar</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="rv">
+    <div class="script">Khalil &amp; Farah</div>
+    <p>23 · 01 · 2027</p>
+    <p style="margin-top:18px"><i>Thank you for making this evening even more special with us.</i></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const NS='http://www.w3.org/2000/svg';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- build velvet curtains ---- */
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function buildCurtain(svg,id){
+    const defs=document.createElementNS(NS,'defs');
+    defs.innerHTML=
+      `<linearGradient id="fg${id}" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#3E070A"/><stop offset=".28" stop-color="#7A1A1F"/>
+        <stop offset=".5" stop-color="#9C2A27"/><stop offset=".72" stop-color="#761619"/>
+        <stop offset="1" stop-color="#3A0609"/></linearGradient>
+       <linearGradient id="vg${id}" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stop-color="#1c0204" stop-opacity=".55"/><stop offset=".18" stop-color="#1c0204" stop-opacity="0"/>
+        <stop offset=".8" stop-color="#1c0204" stop-opacity="0"/><stop offset="1" stop-color="#1c0204" stop-opacity=".5"/></linearGradient>`;
+    svg.appendChild(defs);
+    let x=0,i=0;
+    while(x<100){
+      const w=Math.min(rnd(8,13),100-x+.5);
+      const g=document.createElementNS(NS,'g');
+      g.setAttribute('class','fold');g.style.setProperty('--i',i);
+      const r=document.createElementNS(NS,'rect');
+      r.setAttribute('x',x-.3);r.setAttribute('y',-2);r.setAttribute('width',w+.6);r.setAttribute('height',104);
+      r.setAttribute('fill',`url(#fg${id})`);g.appendChild(r);
+      // pinstripes: thin blush lines like the reference fabric
+      const n=Math.random()<.6?2:1;
+      for(let k=0;k<n;k++){
+        const lx=x+w*rnd(.3,.75), y0=Math.random()<.35?rnd(10,55):-2, dx=rnd(-3,3);
+        const p=document.createElementNS(NS,'path');
+        p.setAttribute('d',`M${lx} ${y0} C${lx+dx} ${y0+30},${lx-dx} ${y0+60},${lx+dx*.4} 102`);
+        p.setAttribute('fill','none');p.setAttribute('stroke','#F0C3AE');
+        p.setAttribute('stroke-opacity',rnd(.55,.95).toFixed(2));
+        p.setAttribute('stroke-width',rnd(1,2).toFixed(2));p.setAttribute('vector-effect','non-scaling-stroke');
+        g.appendChild(p);
+      }
+      svg.appendChild(g);x+=w;i++;
+    }
+    const v=document.createElementNS(NS,'rect');
+    v.setAttribute('x',0);v.setAttribute('y',0);v.setAttribute('width',100);v.setAttribute('height',100);
+    v.setAttribute('fill',`url(#vg${id})`);svg.appendChild(v);
+  }
+  document.querySelectorAll('#stage svg').forEach((s,i)=>buildCurtain(s,i));
+
+  /* ---- open sequence ---- */
+  const stage=document.getElementById('stage'), seal=document.getElementById('seal');
+  let opened=false;
+  function openCurtains(){
+    if(opened) return; opened=true;
+    seal.classList.add('gone');
+    stage.classList.add('opening');
+    requestAnimationFrame(()=>stage.classList.add('open'));
+    document.body.classList.add('revealed');
+    setTimeout(()=>{document.body.classList.remove('locked');stage.classList.remove('opening');onScroll();},reduce?50:2400);
+  }
+  document.getElementById('openBtn').addEventListener('click',openCurtains);
+  addEventListener('keydown',e=>{if(!opened&&(e.key==='Enter'||e.key===' '))openCurtains()});
+
+  /* ---- curtains drift off-stage as you scroll ---- */
+  const L=document.querySelector('.cw.left'),R=document.querySelector('.cw.right');
+  let ticking=false;
+  function onScroll(){
+    if(!opened||ticking) return; ticking=true;
+    requestAnimationFrame(()=>{
+      const s=Math.min(1,Math.max(0,scrollY/(innerHeight*.85)));
+      const e=s*s*(3-2*s);
+      L.style.transform=`translateX(${-e*30}vw)`;
+      R.style.transform=`translateX(${e*30}vw)`;
+      stage.style.opacity=1-e*.15;
+      stage.style.visibility=s>=1?'hidden':'visible';
+      ticking=false;
+    });
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+
+  /* ---- countdown (6:00 PM Cairo time) ---- */
+  const target=new Date('2027-01-23T18:00:00+02:00').getTime();
+  const el=id=>document.getElementById(id);
+  const pad=n=>String(n).padStart(2,'0');
+  function tick(){
+    let d=target-Date.now();
+    if(d<=0){el('cd-d').textContent=el('cd-h').textContent=el('cd-m').textContent=el('cd-s').textContent='00';el('cd-note').textContent='Today we celebrate!';return}
+    const day=Math.floor(d/864e5);d%=864e5;
+    el('cd-d').textContent=day;
+    el('cd-h').textContent=pad(Math.floor(d/36e5));d%=36e5;
+    el('cd-m').textContent=pad(Math.floor(d/6e4));d%=6e4;
+    el('cd-s').textContent=pad(Math.floor(d/1e3));
+  }
+  tick();setInterval(tick,1000);
+
+  /* ---- hand-drawn ribbon frame with bow ---- */
+  const frame=document.getElementById('frame'), rib=document.getElementById('ribbon');
+  function wavy(W,H,o){
+    const m=24+o, top=70+o, bot=H-20-o, amp=7, seg=Math.max(4,Math.round((bot-top)/110));
+    let d=`M${W/2-70} ${top-6}`;
+    d+=` C${W/2-150} ${top-22},${m+60} ${top+14},${m+8} ${top}`;           // top-left run
+    const sh=(bot-top)/seg;
+    let y=top;
+    for(let k=0;k<seg;k++){const s=k%2?1:-1;d+=` C${m+s*amp*2} ${y+sh*.33},${m-s*amp*2} ${y+sh*.66},${m} ${y+sh}`;y+=sh}
+    d+=` C${m+20} ${bot+12},${W*.3} ${bot-10},${W/2} ${bot}`;               // bottom
+    d+=` C${W*.7} ${bot+10},${W-m-20} ${bot-12},${W-m} ${bot}`;
+    y=bot;
+    for(let k=0;k<seg;k++){const s=k%2?-1:1;d+=` C${W-m+s*amp*2} ${y-sh*.33},${W-m-s*amp*2} ${y-sh*.66},${W-m} ${y-sh}`;y-=sh}
+    d+=` C${W-m-8} ${top+14},${W/2+150} ${top-22},${W/2+70} ${top-6}`;
+    return d;
+  }
+  function drawRibbon(){
+    const W=frame.clientWidth,H=frame.clientHeight,c=W/2;
+    rib.setAttribute('viewBox',`0 0 ${W} ${H}`);
+    rib.innerHTML=`<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="${wavy(W,H,0)}" stroke-width="2.2"/>
+      <path d="${wavy(W,H,5)}" stroke-width="1" opacity=".7"/>
+      <path d="M${c-4} 62 C${c-40} 20,${c-92} 22,${c-84} 52 C${c-78} 74,${c-36} 70,${c-4} 62Z" stroke-width="2"/>
+      <path d="M${c-10} 60 C${c-40} 36,${c-72} 38,${c-70} 52" stroke-width="1" opacity=".7"/>
+      <path d="M${c+4} 62 C${c+40} 20,${c+92} 22,${c+84} 52 C${c+78} 74,${c+36} 70,${c+4} 62Z" stroke-width="2"/>
+      <path d="M${c+10} 60 C${c+40} 36,${c+72} 38,${c+70} 52" stroke-width="1" opacity=".7"/>
+      <ellipse cx="${c}" cy="62" rx="8" ry="7" stroke-width="2"/>
+      <path d="M${c-5} 68 C${c-22} 90,${c-30} 104,${c-58} 116 L${c-46} 104 L${c-62} 100" stroke-width="2"/>
+      <path d="M${c+5} 68 C${c+22} 90,${c+30} 104,${c+58} 116 L${c+46} 104 L${c+62} 100" stroke-width="2"/>
+    </g>`;
+  }
+  drawRibbon();addEventListener('resize',drawRibbon);
+  if(document.fonts) document.fonts.ready.then(drawRibbon);
+
+  /* ---- reveal on scroll ---- */
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+})();
+</script>
+</body>
+</html>
